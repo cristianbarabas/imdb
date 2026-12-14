@@ -1,3 +1,20 @@
+## English summary
+
+End-to-end pipeline on IMDb's public datasets (4 files, ~134 million rows) to answer: which directors have the best ratings (with minimum films and votes), are movies getting longer, and how many votes make a rating reliable?
+
+- Airflow DAG uploads each file to Databricks, one task per file so only the failed one is retried.
+- Bronze: raw data as it arrived, with grain and null checks.
+- Silver: final data types, `\N` normalized to NULL. 29 corrupted rows were dropped instead of "fixed" by inventing data.
+- Next: gold layer, interactive dashboard and incremental loads.
+
+**Stack:** Airflow · Databricks · SQL · PySpark
+
+**Status:** in progress (bronze and silver done)
+
+*The full project log below is in Spanish.*
+
+---
+
 ```md
 # Proyecto IMDb - Barabas Cristian
 
